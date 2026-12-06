@@ -21,12 +21,12 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 //@Data // Generates getters, setters, toString, equals, hashCode, and a required-args constructor
-public class Video {
+public class VideoEntity {
 
     private String id;
     private String title;
     private String description;
     private String thumbnail;
-    private String publishedAt;
+    private com.google.api.client.util.DateTime publishedAt;
 
 }

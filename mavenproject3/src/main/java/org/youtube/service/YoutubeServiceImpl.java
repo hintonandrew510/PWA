@@ -5,18 +5,123 @@
 package org.youtube.service;
 
 import java.util.List;
-import org.youtube.entity.Video;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.youtube.entity.VideoEntity;
+import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.youtube.YouTube;
+import com.google.api.services.youtube.model.Channel;
+import com.google.api.services.youtube.model.ChannelListResponse;
+import com.google.api.services.youtube.model.SearchListResponse;
+import com.google.api.services.youtube.model.SearchResult;
+import com.google.api.services.youtube.model.Video;
+import com.google.api.services.youtube.model.VideoListResponse;
+import com.google.api.services.youtube.model.VideoSnippet;
+import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  *
  * @author andrewhinton
  */
+@Service
 public class YoutubeServiceImpl implements YoutubeService {
 
-    @Override
-    public List<Video> getAll() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    @Value("${youtube.api-key}")
+    String apiKey;
+    @Value("${youtube.channel-id}")
+    String channelId;
+    @Value("${youtube.page-size:12}")
+    int pageSize;
+
+    public static YouTube getYouTubeService() throws Exception {
+        return new YouTube.Builder(
+                GoogleNetHttpTransport.newTrustedTransport(),
+                GsonFactory.getDefaultInstance(),
+                request -> {
+                }
+        )
+                .setApplicationName("youtube-channel-videos-java")
+                .build();
     }
-    
-    
+
+    @Override
+    public List<VideoEntity> getAll() throws Exception {
+        List<VideoEntity> allVideolist = new ArrayList<VideoEntity>();
+        YouTube youtube = getYouTubeService();
+
+        // 2. Search for videos belonging to the channel ID to collect video IDs
+        SearchListResponse searchResponse = youtube.search()
+                .list(Collections.singletonList("id,snippet"))
+                .setChannelId(channelId)
+                .setType(Collections.singletonList("video"))
+                .setMaxResults(10L)
+                .setKey(apiKey)
+                .execute();
+
+        List<String> videoIds = new ArrayList<>();
+        if (searchResponse.getItems() != null) {
+            for (SearchResult item : searchResponse.getItems()) {
+                if (item.getId() != null && item.getId().getVideoId() != null) {
+                    videoIds.add(item.getId().getVideoId());
+                }
+            }
+        }
+
+        // 3. Fetch full video details using the collected video IDs
+        if (!videoIds.isEmpty()) {
+            VideoListResponse videoResponse = youtube.videos()
+                    .list(Collections.singletonList("snippet,statistics"))
+                    .setId(videoIds)
+                    .setKey(apiKey)
+                    .execute();
+
+            for (Video video : videoResponse.getItems()) {
+                System.out.printf("Video ID: %s | Title: %s%n",
+                        video.getId(), video.getSnippet().getTitle());
+                VideoSnippet snippet = video.getSnippet();
+
+                if (snippet != null) {
+                    System.out.println("***************** ");
+                    VideoEntity videoEntity = VideoEntity.builder()
+                            .title(snippet.getTitle())
+                            .description(snippet.getDescription())
+                            .publishedAt(snippet.getPublishedAt())
+                            .build();
+                    allVideolist.add(videoEntity);
+                    System.out.println("Title: " + snippet.getTitle());
+                    System.out.println("Description: " + snippet.getDescription());
+                    System.out.println("Channel Title: " + snippet.getChannelTitle());
+                    System.out.println("Channel ID: " + snippet.getChannelId());
+                    System.out.println("Category ID: " + snippet.getCategoryId());
+                    System.out.println("Published At: " + snippet.getPublishedAt());
+                    System.out.println("Tags: " + snippet.getTags());
+                    System.out.println("***************** ");
+                }
+            }
+        }
+
+        return allVideolist;
+    }
+
+    @Override
+    public String getChannelTitle() throws Exception {
+        YouTube youtube = getYouTubeService();
+        // 1. Fetch channel details by channel ID
+        ChannelListResponse channelResponse = youtube.channels()
+                .list(Collections.singletonList("snippet"))
+                .setId(Collections.singletonList(channelId))
+                .setKey(apiKey)
+                .execute();
+
+        String title = null;
+
+        if (channelResponse.getItems() != null && !channelResponse.getItems().isEmpty()) {
+            Channel channel = channelResponse.getItems().get(0);
+            title = channel.getSnippet().getTitle();
+        }
+
+        return title;
+    }
 }

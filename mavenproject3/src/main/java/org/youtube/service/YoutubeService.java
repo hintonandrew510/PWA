@@ -5,13 +5,14 @@
 package org.youtube.service;
 
 import java.util.List;
-import org.youtube.entity.Video;
+import org.youtube.entity.VideoEntity;
 
 /**
  *
  * @author andrewhinton
  */
 public interface YoutubeService {
-    public List<Video> getAll();
+    public List<VideoEntity> getAll() throws Exception;
+    public String getChannelTitle() throws Exception;
     
 }
