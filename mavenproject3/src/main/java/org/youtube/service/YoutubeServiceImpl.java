@@ -48,12 +48,23 @@ public class YoutubeServiceImpl implements YoutubeService {
 
     @Override
     public List<VideoEntity> getAll() throws Exception {
-        List<VideoEntity> allVideolist = new ArrayList<VideoEntity>();
+        List<VideoEntity> allVideolist = new ArrayList<>();
         YouTube youtube = getYouTubeService();
 
+        
+//    String API_KEY = "AIzaSyBeoDDCim84IiEyexFm_W-0NYk-dd-t3i8";
+//        
+//        
+//         ChannelListResponse channelResponse = youtube.channels()
+//                .list(Collections.singletonList("snippet"))
+//                .setId(Collections.singletonList(channelId))
+//                .setKey(API_KEY)
+//                .execute();
+        
         // 2. Search for videos belonging to the channel ID to collect video IDs
         SearchListResponse searchResponse = youtube.search()
-                .list(Collections.singletonList("id,snippet"))
+                .list(Collections.singletonList("snippet"))
+             
                 .setChannelId(channelId)
                 .setType(Collections.singletonList("video"))
                 .setMaxResults(10L)
