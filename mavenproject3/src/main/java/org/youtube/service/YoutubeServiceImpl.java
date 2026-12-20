@@ -18,6 +18,7 @@ import com.google.api.services.youtube.model.SearchResult;
 import com.google.api.services.youtube.model.Video;
 import com.google.api.services.youtube.model.VideoListResponse;
 import com.google.api.services.youtube.model.VideoSnippet;
+import com.google.api.services.youtube.model.ThumbnailDetails;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -46,12 +47,34 @@ public class YoutubeServiceImpl implements YoutubeService {
                 .build();
     }
 
+    public String getThumbnailUrl(Video video) {
+        if (video.getSnippet() == null || video.getSnippet().getThumbnails() == null) {
+            return ""; // Fallback image URL
+        }
+
+        ThumbnailDetails thumbnails = video.getSnippet().getThumbnails();
+
+        // Check from highest to lowest resolution since higher ones aren't always guaranteed
+        if (thumbnails.getMaxres() != null) {
+            return thumbnails.getMaxres().getUrl();
+        } else if (thumbnails.getStandard() != null) {
+            return thumbnails.getStandard().getUrl();
+        } else if (thumbnails.getHigh() != null) {
+            return thumbnails.getHigh().getUrl();
+        } else if (thumbnails.getMedium() != null) {
+            return thumbnails.getMedium().getUrl();
+        } else if (thumbnails.getDefault() != null) {
+            return thumbnails.getDefault().getUrl();
+        }
+
+        return "";
+    }
+
     @Override
     public List<VideoEntity> getAll() throws Exception {
         List<VideoEntity> allVideolist = new ArrayList<>();
         YouTube youtube = getYouTubeService();
 
-        
 //    String API_KEY = "AIzaSyBeoDDCim84IiEyexFm_W-0NYk-dd-t3i8";
 //        
 //        
@@ -60,11 +83,9 @@ public class YoutubeServiceImpl implements YoutubeService {
 //                .setId(Collections.singletonList(channelId))
 //                .setKey(API_KEY)
 //                .execute();
-        
         // 2. Search for videos belonging to the channel ID to collect video IDs
         SearchListResponse searchResponse = youtube.search()
                 .list(Collections.singletonList("snippet"))
-             
                 .setChannelId(channelId)
                 .setType(Collections.singletonList("video"))
                 .setMaxResults(10L)
@@ -92,12 +113,14 @@ public class YoutubeServiceImpl implements YoutubeService {
                 System.out.printf("Video ID: %s | Title: %s%n",
                         video.getId(), video.getSnippet().getTitle());
                 VideoSnippet snippet = video.getSnippet();
+                String thumbnailURL = getThumbnailUrl(video);
 
                 if (snippet != null) {
                     System.out.println("***************** ");
                     VideoEntity videoEntity = VideoEntity.builder()
                             .title(snippet.getTitle())
                             .description(snippet.getDescription())
+                            .thumbnail(thumbnailURL)
                             .publishedAt(snippet.getPublishedAt())
                             .build();
                     allVideolist.add(videoEntity);

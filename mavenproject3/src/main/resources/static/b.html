@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bootstrap Video Gallery</title>
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://jsdelivr.net" rel="stylesheet">
+    </head>
+    <body>
+
+        <div class="container py-5">
+            <h2 class="mb-4">Video Gallery</h2>
+
+            <!-- Responsive Grid: 1 col on mobile, 2 on tablet, 3 on desktop -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                <!-- Video Item 1 (YouTube / Vimeo Embed) -->
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <!-- 16:9 Aspect Ratio Container -->
+                        <div class="ratio ratio-16x9">
+                            <iframe
+                                width="560"
+                                height="315"
+                                src="https://www.youtube.com/embed/W8Od_BHZMDw"
+                                title="YouTube video player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Video Title One</h5>
+                            <p class="card-text text-muted">Short description of the first video goes here.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Video Item 3 -->
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="ratio ratio-16x9">
+                            <iframe
+                                width="560"
+                                height="315"
+                                src="https://www.youtube.com/embed/W8Od_BHZMDw"
+                                title="YouTube video player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Video Title Three</h5>
+                            <p class="card-text text-muted">Another video description to keep cards balanced.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </body>
+</html>
