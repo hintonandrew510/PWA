@@ -4,10 +4,12 @@
  */
 package org.youtube.controller;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.youtube.entity.VideoEntity;
 import org.youtube.service.YoutubeService;
 
 /**
@@ -24,8 +26,11 @@ public class VideoController {
     @GetMapping("/")
     public String channel(Model model) {
         try {
-            model.addAttribute("videosList", youtubeService.getAll());
-            model.addAttribute("videoChannelTitle", youtubeService.getChannelTitle());
+            List<VideoEntity> videoList = youtubeService.getAll();
+            youtubeService.getChannelTitle();
+            String videoChannelTitle = youtubeService.getChannelTitle();
+            model.addAttribute("videosList", videoList);
+            model.addAttribute("videoChannelTitle", videoChannelTitle);
         } catch (Exception e) {
             model.addAttribute("error",
                     "YouTube API error (" + e.getMessage() + "). "

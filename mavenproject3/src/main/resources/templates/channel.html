@@ -26,6 +26,7 @@
 </nav>
 
 <main class="container pb-5">
+    <h6 class="card-title" th:text="${videoChannelTitle}">Title</h6>
 
     <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
 
@@ -33,8 +34,8 @@
         No videos found.
     </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" th:if="${page != null}">
-        <div class="col" th:each="video : ${page.videos}">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="col" th:each="video : ${videosList}">
             <div class="card h-100 shadow-sm">
                 <div class="thumb"
                      data-bs-toggle="modal" data-bs-target="#playerModal"
