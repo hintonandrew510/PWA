@@ -20,28 +20,47 @@ function playVideo(id) {
 }
 
 
-// 2. Load the IFrame Player API asynchronously
-  const tag = document.createElement('script');
-  tag.src = "https://www.youtube.com/iframe_api";
+
+
+
+
+
+
+  // 1. Load the YouTube IFrame Player API code asynchronously
+ let tag = document.createElement('script');
+  tag.src = "https://youtube.com";
   document.head.appendChild(tag);
 
   let player;
 
-  // 3. Create the player once the API is ready
+  // 2. This function runs automatically once the API is ready
   function onYouTubeIframeAPIReady() {
-    player = new YT.Player('player', {
-      height: '390',
+    const card = document.querySelector('.video-card');
+    const videoId = card.dataset.videoId;
+
+    player = new YT.Player('yt-player-1', {
+      height: '315',
       width: '640',
-      videoId: 'uO5vPGFa2J0', // Replace with your video ID
+      videoId: videoId,
       playerVars: {
-        playsinline: 1
+        mute: 1,        // Required by browsers for hover autoplay
+        controls: 0,    // Optional: hides player controls for a cleaner preview
+        rel: 0          // Optional: prevents related videos from other channels
+      },
+      events: {
+        onReady: () => setupHoverEvents(card, player)
       }
     });
   }
 
-  // 4. Start playback when your custom button is clicked
-  document.getElementById('play-btn').addEventListener('click', () => {
-    if (player && typeof player.playVideo === 'function') {
-      player.playVideo();
-    }
-  });
+  // 3. Play on mouseenter, pause on mouseleave
+  function setupHoverEvents(container, ytPlayer) {
+    container.addEventListener('mouseenter', () => {
+      ytPlayer.playVideo();
+    });
+
+    container.addEventListener('mouseleave', () => {
+      ytPlayer.pauseVideo();
+    });
+  }
+
