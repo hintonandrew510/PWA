@@ -28,5 +28,6 @@ public class VideoEntity {
     private String description;
     private String thumbnail;
     private com.google.api.client.util.DateTime publishedAt;
+    private String formattedDate;
 
 }

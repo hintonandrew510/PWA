@@ -21,6 +21,11 @@ import com.google.api.services.youtube.model.VideoSnippet;
 import com.google.api.services.youtube.model.ThumbnailDetails;
 import java.util.ArrayList;
 import java.util.Collections;
+import com.google.api.client.util.DateTime;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  *
@@ -45,6 +50,21 @@ public class YoutubeServiceImpl implements YoutubeService {
         )
                 .setApplicationName("youtube-channel-videos-java")
                 .build();
+    }
+
+    public String formatGoogleDateTime(DateTime googleDateTime) {
+        if (googleDateTime == null) {
+            return "";
+        }
+
+        // Convert milliseconds since epoch to Instant, then apply a time zone
+        Instant instant = Instant.ofEpochMilli(googleDateTime.getValue());
+
+        // Define the "Month Name, dd, yyyy" pattern
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy", Locale.ENGLISH)
+                .withZone(ZoneId.of("UTC")); // Or ZoneId.systemDefault()
+
+        return formatter.format(instant);
     }
 
     public String getThumbnailUrl(Video video) {
@@ -113,6 +133,7 @@ public class YoutubeServiceImpl implements YoutubeService {
                 System.out.printf("Video ID: %s | Title: %s%n",
                         video.getId(), video.getSnippet().getTitle());
                 VideoSnippet snippet = video.getSnippet();
+                String formattedDate = formatGoogleDateTime(snippet.getPublishedAt());
                 String thumbnailURL = getThumbnailUrl(video);
 
                 if (snippet != null) {
@@ -122,6 +143,8 @@ public class YoutubeServiceImpl implements YoutubeService {
                             .description(snippet.getDescription())
                             .thumbnail(thumbnailURL)
                             .publishedAt(snippet.getPublishedAt())
+                            .formattedDate(formattedDate)
+                            .id( video.getId())
                             .build();
                     allVideolist.add(videoEntity);
                     System.out.println("Title: " + snippet.getTitle());
