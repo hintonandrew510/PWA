@@ -82,7 +82,7 @@
                             <a class="nav-link active" aria-current="page" href="#">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Features</a>
+                            <a class="nav-link" href="#">New & Popular </a>
                         </li>
 
                     </ul>
@@ -92,16 +92,18 @@
 
 
         <main class="container pb-5">
+            <div id="player"></div>
+            <button id="play-btn">Play Video</button>
             <div class="row">
 
                 <div class="card rounded-4 border-0">
                     <div class="thumb">
                         <img th:src="${firstVideo.thumbnail}" th:alt="${firstVideo.title}" loading="lazy" class="card-img-top">
                         <div class="overlay-text">
-                           
-                           <span th:text=${firstVideo.formattedDate}></span>
+
+                            <span th:text=${firstVideo.formattedDate}></span>
                             <br/>
-                             <span th:text=${firstVideo.description}></span>
+                            <span th:text=${firstVideo.description}></span>
                         </div>
                         <div class="play" th:data-video-id="${firstVideo.id}">&#9654;          
                         </div>
@@ -156,30 +158,7 @@
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const playButtons = document.querySelectorAll('.play');
-
-                playButtons.forEach(button => {
-                    button.addEventListener('click', function () {
-                        // Retrieve custom data from the clicked element
-                        const videoId = this.getAttribute('data-video-id');
-                        playVideo(videoId);
-                    });
-                });
-            });
-
-            function playVideo(id) {
-                console.log('Playing video:', id);
-                let finalUrl = "https://www.youtube.com/watch?v=" + id;
-                window.location.href = finalUrl;
-
-                // Add your logic here (e.g., open a Bootstrap modal or swap an iframe)
-            }
-
-
-        </script>
-
+        <script th:src="@{/js/youtube.js}"></script>
 
 
 
