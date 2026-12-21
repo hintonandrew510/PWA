@@ -28,6 +28,10 @@ public class VideoController {
         try {
             List<VideoEntity> videoList = youtubeService.getAll();
             youtubeService.getChannelTitle();
+            VideoEntity firstVideoEntity = videoList.getFirst();
+            model.addAttribute("firstVideo", firstVideoEntity);
+            videoList.removeFirst();
+            
             String videoChannelTitle = youtubeService.getChannelTitle();
             model.addAttribute("videosList", videoList);
             model.addAttribute("videoChannelTitle", videoChannelTitle);
