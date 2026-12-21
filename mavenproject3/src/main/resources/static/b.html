@@ -1,66 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Bootstrap Video Gallery</title>
-        <!-- Bootstrap 5 CSS -->
-        <link href="https://jsdelivr.net" rel="stylesheet">
-    </head>
+<html>
     <body>
+        <!-- 1. Target container that the API replaces with an <iframe> -->
+        <div id="player"></div>
 
-        <div class="container py-5">
-            <h2 class="mb-4">Video Gallery</h2>
+        <script>
+            // 2. Asynchronously load the IFrame Player API script
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-            <!-- Responsive Grid: 1 col on mobile, 2 on tablet, 3 on desktop -->
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-
-                <!-- Video Item 1 (YouTube / Vimeo Embed) -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm">
-                        <!-- 16:9 Aspect Ratio Container -->
-                        <div class="ratio ratio-16x9">
-                            <iframe
-                                width="560"
-                                height="315"
-                                src="https://www.youtube.com/embed/W8Od_BHZMDw"
-                                title="YouTube video player"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Video Title One</h5>
-                            <p class="card-text text-muted">Short description of the first video goes here.</p>
-                        </div>
-                    </div>
-                </div>
+            // 3. Global callback required by the API once loaded
+            let player;
+            function onYouTubeIframeAPIReady() {
+                player = new YT.Player('player', {
+                    height: '360',
+                    width: '640',
+                    videoId: 'nC4XMd-fLRw', // Replace with your YouTube video ID
+                    playerVars: {
+                        'autoplay': 1,
+                        'mute': 1, // Required by most browsers for autoplay on load
+                        'playsinline': 1  // Prevents forced fullscreen on iOS devices
+                    },
+                    events: {
+                        'onReady': onPlayerReady
+                    }
+                });
+            }
 
 
-                <!-- Video Item 3 -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm">
-                        <div class="ratio ratio-16x9">
-                            <iframe
-                                width="560"
-                                height="315"
-                                src="https://www.youtube.com/embed/W8Od_BHZMDw"
-                                title="YouTube video player"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Video Title Three</h5>
-                            <p class="card-text text-muted">Another video description to keep cards balanced.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
+    // 4. Explicitly mute and start playback when the player is ready
+    function onPlayerReady(event) {
+      event.target.mute();
+      event.target.playVideo();
+    }
+        </script>
     </body>
 </html>
