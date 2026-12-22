@@ -75,7 +75,7 @@ public class SpecificKeyAesDemo {
         String originalMessage = "hintonandrew510@gmail.com";
         String encrypted = encrypt(originalMessage, secretKey);
         String test = "KhzChaNGv1tYfzbkOa1N9nskPwxHU2XWpUblcb7jUJ1wesrhQb7V00NU";
-        String decrypted = decrypt(test, secretKey);
+        String decrypted = decrypt(encrypted, secretKey);
 
         System.out.println("Encrypted: " + encrypted);
         System.out.println("Decrypted: " + decrypted);
