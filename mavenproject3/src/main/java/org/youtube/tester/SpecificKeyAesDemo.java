@@ -72,7 +72,7 @@ public class SpecificKeyAesDemo {
         String mySpecificKey = "12345678901234567890123456789012";
         SecretKey secretKey = getKeyFromString(mySpecificKey);
 
-        String originalMessage = "Secret message";
+        String originalMessage = "hintonandrew510@gmail.com";
         String encrypted = encrypt(originalMessage, secretKey);
         String test = "KhzChaNGv1tYfzbkOa1N9nskPwxHU2XWpUblcb7jUJ1wesrhQb7V00NU";
         String decrypted = decrypt(test, secretKey);

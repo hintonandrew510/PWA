@@ -18,9 +18,9 @@ public class GmailSender {
         //Java use gmail to send email
         //https://www.google.com/search?q=Java+use+gmail+to+send+email&rlz=1C5OZZY_enUS1221US1223&oq=Java+use+gmail+to+send+email&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQABgWGB4yCAgCEAAYFhgeMg0IAxAAGIYDGIAEGIoFMgcIBBAAGO8FMgoIBRAAGKIEGIkFMgcIBhAAGO8FMgcIBxAAGO8F0gEJMTgzMzBqMGo5qAIGsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8
         String from ;
-        from = "hintonandrew510@gmail.com";
+        from = "";
         String appPassword ;
-        appPassword = "czum pdko cqpg yysz";
+        appPassword = "";
         String to = "andrew.alexander.hinton@gmail.com";
 
         Properties props = new Properties();

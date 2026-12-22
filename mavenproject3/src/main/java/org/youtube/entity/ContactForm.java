@@ -11,6 +11,9 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 /**
  *
@@ -21,11 +24,20 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 //@Data // Generates getters, setters, toString, equals, hashCode, and a required-args constructor
-public class EmailEntity {
+public class ContactForm {
 
-    private String subject;
-    private String textContent;
   
-   
+    @NotBlank(message = "Name is required")
+    private String name;
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please enter a valid email address")
+    private String email;
+    @NotBlank(message = "Subject is required")
+    private String subject;
+
+    @NotBlank(message = "Message is required")
+    @Size(min = 10, message = "Message must be at least 10 characters")
+    private String message;
+ 
 
 }

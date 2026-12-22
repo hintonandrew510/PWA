@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Us</title>
+        <!-- Bootstrap 5 CSS -->
+ 
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+     
+    </head>
+    <body>
+        <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
+        <div th:replace="~{fragments/nav :: navbar}"></div>
+        <div class="container mt-5" style="max-width: 600px;">
+            <h2 class="mb-4">Contact Us</h2>
+
+            <!-- Success Alert (shown after redirect) -->
+            <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}"></div>
+
+            <form th:action="@{/contact}" th:object="${contactForm}" method="post" novalidate>
+
+                <!-- Name Field -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" th:field="*{name}" 
+                           class="form-control" th:errorclass="is-invalid" placeholder="Your full name">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" th:field="*{email}" 
+                           class="form-control" th:errorclass="is-invalid" placeholder="name@example.com">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+
+                <!-- Subject Field -->
+                <div class="mb-3">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" id="subject" th:field="*{subject}" 
+                           class="form-control" th:errorclass="is-invalid" placeholder="How can we help?">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></div>
+                </div>
+
+                <!-- Message Field -->
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" th:field="*{message}" rows="5" 
+                              class="form-control" th:errorclass="is-invalid" placeholder="Write your message here..."></textarea>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Send Message</button>
+            </form>
+        </div>
+    </body>
+</html>

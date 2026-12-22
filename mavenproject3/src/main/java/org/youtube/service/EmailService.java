@@ -4,13 +4,15 @@
  */
 package org.youtube.service;
 
-import org.youtube.entity.EmailEntity;
+import jakarta.mail.MessagingException;
+import org.youtube.customexception.EmailException;
+import org.youtube.entity.ContactForm;
 
 /**
  *
  * @author andrewhinton
  */
 public interface EmailService {
-    public void sendMail(EmailEntity emailEntity);
+    public void sendMail(ContactForm emailEntity) throws EmailException;
     
 }
