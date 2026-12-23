@@ -15,8 +15,9 @@
         <div class="container mt-5" style="max-width: 600px;">
             <h2 class="mb-4">Login</h2>
 
-         
-            <form th:action="@{/contact}" th:object="${contactForm}" method="post" novalidate>
+            
+
+            <form th:action="@{/login}" method="post">
                  <p th:if="${param.error}">Wrong credentials.</p>
                 <p th:if="${param.logout}">Logged out.</p>
               
