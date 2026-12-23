@@ -38,7 +38,7 @@ public class ParticipantsController {
         Participant participant = participantRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid participant Id: " + id));
         model.addAttribute("participant", participant);
-        return "edit-person";
+        return "editParticipant";
     }
 
     @GetMapping
@@ -53,10 +53,7 @@ public class ParticipantsController {
     public String save(@Valid @ModelAttribute("participant") Participant participant,
             BindingResult result,
             Model model) {
-        if (result.hasErrors()) {
-            model.addAttribute("participants", participantService.getAll());
-            return "participants";
-        }
+       
         participantService.save(participant);
         return "redirect:/participants";
     }

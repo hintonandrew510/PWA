@@ -44,6 +44,14 @@ public class Participant {
     @Size(max = 100, message = "Email must be under 100 characters")
     @Column(nullable = false, length = 100)
     private String email;
+    
+ 
+   
+    @Size(max = 200, message = "note must be under 2000 characters")
+    @Column(nullable = true, length = 2000)
+    private String note;
+    
+    //note
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)

@@ -10,9 +10,12 @@
 <body class="container py-5">
             <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
         <div th:replace="~{fragments/nav :: navbar}"></div>
-    <h2 class="mb-4">Add</h2>
+    
 
-    <form th:action="@{/participants}" th:object="${participant}" method="post" class="card p-4 mb-5 shadow-sm">
+    <form th:action="@{/participants/update}" th:object="${participant}" method="post" class="card p-4 mb-5 shadow-sm">
+         <input type="hidden" id="id" th:field="*{id}" >
+         
+        
         <div class="mb-3">
             <label for="name" class="form-label">Name</label>
             <input type="text" id="username" th:field="*{username}" class="form-control" placeholder="Enter name">
@@ -23,6 +26,25 @@
             <label for="email" class="form-label">Email</label>
             <input type="email" id="email" th:field="*{email}" class="form-control" placeholder="Enter email">
             <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+         
+         
+          <!-- Standard Bootstrap Textarea -->
+        <div class="mb-3">
+            <label for="message" class="form-label">Note</label>
+            <textarea class="form-control" 
+                      id="note" 
+                      th:field="*{note}" 
+                      rows="4" 
+                      placeholder="Write your comments here..."
+                      th:errorclass="is-invalid"></textarea>
+            
+            <!-- Validation Error Message -->
+            <div class="invalid-feedback" 
+                 th:if="${#fields.hasErrors('note')}" 
+                 th:errors="*{note}">
+                Error message
+            </div>
         </div>
 
         <button type="submit" class="btn btn-primary">Save</button>

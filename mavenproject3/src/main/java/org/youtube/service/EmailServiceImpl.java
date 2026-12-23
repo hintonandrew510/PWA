@@ -91,6 +91,7 @@ public class EmailServiceImpl implements EmailService {
         //save participant
         Participant participant = Participant.builder()
                 .username(emailEntity.getName())
+                .note(emailEntity.getMessage())
                 .email(emailEntity.getEmail()).build();
         participantService.save(participant);
         
