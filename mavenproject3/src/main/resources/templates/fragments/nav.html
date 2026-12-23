@@ -27,6 +27,15 @@
                     </li>
 
 
+
+                    <!-- Only visible to users with ROLE_ADMIN -->
+                    <li class="nav-item"  sec:authorize="hasRole('ADMIN')">
+                        <a  class="nav-link" th:href="@{/participants}">Admin Panel</a>
+                    </li>
+
+                    
+
+
                 </ul>
             </div>
         </div>

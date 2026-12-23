@@ -5,11 +5,13 @@
 package org.youtube.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -46,11 +48,21 @@ public class SecurityConfiguration {
         http
                 .authorizeHttpRequests(auth -> auth
                 // 1. Allow public pages
-                .requestMatchers("/", "/home", "/about", "/register", "/public/**").permitAll()
+                // 1. Allow unauthenticated access to H2 console
+                .requestMatchers(PathRequest.toH2Console()).permitAll()
+                .requestMatchers("/", "/home", "/h2-console/**", "/contact", "/public/**").permitAll()
                 // 2. Allow static resources so Thymeleaf styling/scripts load for guests
                 .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
                 // 3. Require login for everything else
                 .anyRequest().authenticated()
+                )
+                // 2. Disable CSRF for H2 console (otherwise login/queries fail with 403)
+                .csrf(csrf -> csrf
+                .ignoringRequestMatchers(PathRequest.toH2Console())
+                )
+                // 3. Allow H2 console to render inside HTML <frame> tags
+                .headers(headers -> headers
+                .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin)
                 )
                 .formLogin(form -> form
                 .loginPage("/login")

@@ -11,11 +11,7 @@
     </head>
     <body class="bg-black text-white">
 
-        <div sec:authorize="hasRole('USER')">Text visible to user.</div>
-        <div sec:authorize="hasRole('ADMIN')">Text visible to admin.</div>
-        <div sec:authorize="isAuthenticated()">
-            Text visible only to authenticated users.
-        </div>
+       
        
 
         <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
