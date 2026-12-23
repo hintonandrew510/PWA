@@ -23,7 +23,7 @@ import jakarta.mail.internet.MimeMessage;
 import java.util.Properties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.youtube.customexception.EmailException;
-
+import java.text.MessageFormat;
 /**
  *
  * @author andrewhinton
