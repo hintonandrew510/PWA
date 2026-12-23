@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>People Management</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="container py-5">
+            <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
+        <div th:replace="~{fragments/nav :: navbar}"></div>
+    <h2 class="mb-4">Add</h2>
+
+    <form th:action="@{/people}" th:object="${person}" method="post" class="card p-4 mb-5 shadow-sm">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" th:field="*{name}" class="form-control" placeholder="Enter name">
+            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" th:field="*{email}" class="form-control" placeholder="Enter email">
+            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+
+    <h2 class="mb-3">Saved Participants</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${people}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.email}"></td>
+               
+            </tr>
+            <tr th:if="${#lists.isEmpty(people)}">
+                <td colspan="4" class="text-center text-muted">No records found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -11,6 +11,17 @@
     </head>
     <body class="bg-black text-white">
 
+        <div sec:authorize="hasRole('USER')">Text visible to user.</div>
+        <div sec:authorize="hasRole('ADMIN')">Text visible to admin.</div>
+        <div sec:authorize="isAuthenticated()">
+            Text visible only to authenticated users.
+        </div>
+        Authenticated username:
+        <div sec:authentication="name"></div>
+        Authenticated user roles:
+        <div sec:authentication="principal.authorities"></div>
+
+
         <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
         <div th:replace="~{fragments/nav :: navbar}"></div>
 
@@ -42,7 +53,7 @@
                             <img th:src="${video.thumbnail}" th:alt="${video.title}" loading="lazy" class="card-img-top">
                             <div class="play" th:data-video-id="${video.id}">&#9654;
                                 <!-- Trigger example (e.g., inside your video grid) -->
-                            
+
 
 
 
@@ -78,9 +89,9 @@
         <script th:src="@{/js/youtube.js?ver=35}"></script>
 
         <script th:inline="javascript">
-                const firstVideoId = [[${firstVideo.id
-                }
-                ]];
+            const firstVideoId = [[${firstVideo.id
+            }
+            ]];
         </script>
 
     </body>
