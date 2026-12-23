@@ -15,19 +15,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.stereotype.Service;
 
-
-
 /**
  *
  * @author andrewhinton
  */
-
 @Configuration
 @EnableWebSecurity
 @Service
 public class SecurityConfiguration {
 
-      private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
     public SecurityConfiguration(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
@@ -35,17 +32,35 @@ public class SecurityConfiguration {
 
     // [...] 
     @Autowired
-    public void configureGlobal(AuthenticationManagerBuilder auth) 
-      throws Exception {
+    public void configureGlobal(AuthenticationManagerBuilder auth)
+            throws Exception {
         auth
-          .inMemoryAuthentication()
-          .withUser("user").password(passwordEncoder.encode("password")).roles("USER")
-          .and()
-          .withUser("admin").password(passwordEncoder.encode("admin")).roles("ADMIN");
+                .inMemoryAuthentication()
+                .withUser("user").password(passwordEncoder.encode("password")).roles("USER")
+                .and()
+                .withUser("admin").password(passwordEncoder.encode("admin")).roles("ADMIN");
     }
-    
-   // @Bean
-//    public BCryptPasswordEncoder passwordEncoder() {
-//        return new BCryptPasswordEncoder();
-//    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth
+                // 1. Allow public pages
+                .requestMatchers("/", "/home", "/about", "/register", "/public/**").permitAll()
+                // 2. Allow static resources so Thymeleaf styling/scripts load for guests
+                .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
+                // 3. Require login for everything else
+                .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                .loginPage("/login")
+                .permitAll() // Ensure the custom login page itself is public
+                )
+                .logout(logout -> logout
+                .logoutSuccessUrl("/")
+                .permitAll()
+                );
+
+        return http.build();
+    }
 }

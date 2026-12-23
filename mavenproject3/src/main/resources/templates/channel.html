@@ -16,11 +16,7 @@
         <div sec:authorize="isAuthenticated()">
             Text visible only to authenticated users.
         </div>
-        Authenticated username:
-        <div sec:authentication="name"></div>
-        Authenticated user roles:
-        <div sec:authentication="principal.authorities"></div>
-
+       
 
         <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
         <div th:replace="~{fragments/nav :: navbar}"></div>
