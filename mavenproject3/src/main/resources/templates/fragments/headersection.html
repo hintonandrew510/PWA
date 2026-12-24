@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <header th:fragment="headersection" class="site-header">
+    <a class="brand" href="/" aria-label="PhD – Sharing Their Journey home">
+       <img th:src="@{/image/phd-logo.png}" alt="PhD – Sharing Their Journey logo" />
+     
+      <span class="brand-copy">
+        <span class="brand-name">PhD</span>
+        <span class="brand-tagline">Sharing Their Journey</span>
+      </span>
+    </a>
+
+    <form class="header-search" role="search" action="/search" method="get">
+      <input type="search" name="q" placeholder="Search stories, people, and journeys…" aria-label="Search the site" />
+      <button class="search-button" type="submit" aria-label="Submit search">⌕</button>
+    </form>
+
+    <a class="signup" href="/signup">Sign Up</a>
+  </header>
+
+</html>
