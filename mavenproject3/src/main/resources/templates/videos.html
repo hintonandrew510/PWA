@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Video Stories | PhD – Sharing Their Journey</title>
+
+        <link rel="stylesheet" th:href="@{/css/videos.css}"> 
+        <link rel="stylesheet" th:href="@{/css/youtube.css}">
+    </head>
+    <body>
+        <div class="notice">Real stories • Shared experiences • Journeys that inspire</div>
+        <header class="topbar">
+            <a class="brand" th:href="@{/}"><img th:src="@{/image/phd.png}" alt="PhD Sharing Their Journey logo"><span>PhD<small>Sharing Their Journey</small></span></a><a class="toplink" th:href="@{/}">← Back to home</a>
+        </header>
+
+        <main>
+            <div class="section-top">
+                <div>
+                    <h2>Featured video</h2>
+                    <p class="sub">A spotlight on the stories that bring us together.</p>
+                </div>
+            </div>
+
+
+            <div>
+                <div id="video-overlay" class="video-wrapper">
+                    <button id="close-btn" class="close-button">&times;</button>
+                    <div id="player">
+                        <img th:src="${firstVideo.thumbnail}" th:alt="${firstVideo.title}" loading="lazy" class="w-100 h-100 object-fit-cover">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="all-videos" class="section-top">
+                <div>
+                    <h2>More stories to explore</h2>
+                    <p class="sub">A growing collection of voices, experiences, and perspectives.</p>
+                </div>
+            </div>
+            <div class="controls"><input id="q" type="search" placeholder="Search videos or topics…" aria-label="Search videos"><select id="cat" aria-label="Filter by category">
+                    <option value="all">All topics</option>
+                    <option>Personal Growth</option>
+                    <option>Education</option>
+                    <option>Career</option>
+                    <option>Community</option>
+                </select></div>
+            <div class="grid" id="grid">
+                <article class="video-card" data-cat="Personal Growth" data-words="finding my voice confidence growth">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Personal growth</div>
+                        <h3>Finding My Voice</h3>
+                        <p>A story about confidence, courage, and learning to speak up.</p>
+                        <div class="card-foot"><span>Community interview</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Education" data-words="the road through education learning student">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Education</div>
+                        <h3>The Road Through Education</h3>
+                        <p>Reflections on learning, persistence, and reaching milestones.</p>
+                        <div class="card-foot"><span>Journey spotlight</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Career" data-words="building career purpose work professional">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Career</div>
+                        <h3>Building a Career with Purpose</h3>
+                        <p>Taking chances, navigating change, and finding meaningful work.</p>
+                        <div class="card-foot"><span>Career story</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Community" data-words="stronger together support connection belonging">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Community</div>
+                        <h3>Stronger Together</h3>
+                        <p>How encouragement and connection can make a difference.</p>
+                        <div class="card-foot"><span>Community voices</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Personal Growth" data-words="starting new chapter fresh start resilience">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Personal growth</div>
+                        <h3>Starting a New Chapter</h3>
+                        <p>An honest look at fresh starts, resilience, and what comes next.</p>
+                        <div class="card-foot"><span>Journey spotlight</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Education" data-words="lessons carry forward mentors advice">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Education</div>
+                        <h3>Lessons I Carry Forward</h3>
+                        <p>Wisdom and encouragement for those following a similar path.</p>
+                        <div class="card-foot"><span>Community interview</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Career" data-words="turning point change direction opportunity">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Career</div>
+                        <h3>The Turning Point</h3>
+                        <p>A defining moment that opened the door to a new opportunity.</p>
+                        <div class="card-foot"><span>Personal story</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Community" data-words="why share story community inspiration">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Community</div>
+                        <h3>Why We Share Our Stories</h3>
+                        <p>Discover how one person's experience can inspire another.</p>
+                        <div class="card-foot"><span>Community voices</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+                <article class="video-card" data-cat="Personal Growth" data-words="small steps big changes goals progress">
+                    <div class="poster">
+                        <div class="play">▶</div><span class="duration">Video</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="tag">Personal growth</div>
+                        <h3>Small Steps, Big Changes</h3>
+                        <p>Celebrating progress, patience, and the value of each step.</p>
+                        <div class="card-foot"><span>Journey spotlight</span><span>Watch story →</span></div>
+                    </div>
+                </article>
+            </div>
+            <div class="empty" id="empty">No videos match. Try another search or topic.</div>
+            <section class="cta">
+                <div>
+                    <h2>Your story belongs here.</h2>
+                    <p>Join the PhD community and share the experiences that shaped your journey.</p>
+                </div><a class="btn gold" href="phd-signup.html">Share your journey</a>
+            </section>
+        </main>
+        <footer>
+            <div class="foot"><b>PhD – Sharing Their Journey</b><span>Real stories. Shared experiences. Stronger together.</span><span>© <span id="year"></span> PhD</span></div>
+        </footer>
+        <script>
+            const q = document.getElementById('q'),
+                    cat = document.getElementById('cat'),
+                    cards = [...document.querySelectorAll('.video-card')],
+                    empty = document.getElementById('empty');
+
+            function filter() {
+                let n = 0;
+                cards.forEach(c => {
+                    let ok = (c.dataset.words + ' ' + c.innerText).toLowerCase().includes(q.value.toLowerCase()) && (cat.value === 'all' || c.dataset.cat === cat.value);
+                    c.style.display = ok ? '' : 'none';
+                    if (ok)
+                        n++
+                });
+                empty.style.display = n ? 'none' : 'block'
+            }
+            q.addEventListener('input', filter);
+            cat.addEventListener('change', filter);
+            document.getElementById('year').textContent = new Date().getFullYear();
+        </script>
+        <script th:src="@{/js/youtube.js?ver=35}"></script>
+    </body>
+</html>

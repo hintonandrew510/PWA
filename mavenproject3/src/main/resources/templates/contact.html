@@ -1,84 +1,442 @@
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Contact Us</title>
-        <th:block th:replace="~{fragments/header :: head-css}"></th:block>
-        <!-- Bootstrap 5 CSS -->
-        <style>
-            /* Forces the hourglass cursor across the entire page */
-            body.waiting, body.waiting * {
-                cursor: wait !important;
-            }
-        </style>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    </head>
-    <body>
-        <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
-        <div th:replace="~{fragments/headersection :: headersection}"></div>
-        <div th:replace="~{fragments/nav :: navbar}"></div>
-        <div class="container mt-5" style="max-width: 600px;">
-            <h2 class="mb-4">Contact Us</h2>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102746">
+    <title>Join the Journey | PhD – Sharing Their Journey</title>
+    <style>
+      :root {
+        --navy: #102746;
+        --navy2: #193c66;
+        --gold: #e7a52b;
+        --cream: #fbf8f1;
+        --ink: #182638;
+        --muted: #687789;
+        --line: #e4e8ed
+      }
 
-            <!-- Success Alert (shown after redirect) -->
-            <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}"></div>
+      * {
+        box-sizing: border-box
+      }
 
-            <form th:action="@{/contact}" th:object="${contactForm}" method="post" novalidate>
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--cream)
+      }
 
-                <!-- Name Field -->
-                <div class="mb-3">
-                    <label for="name" class="form-label">Name</label>
-                    <input type="text" id="name" th:field="*{name}" 
-                           class="form-control" th:errorclass="is-invalid" placeholder="Your full name">
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
-                </div>
+      a {
+        color: inherit
+      }
 
-                <!-- Email Field -->
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
-                    <input type="email" id="email" th:field="*{email}" 
-                           class="form-control" th:errorclass="is-invalid" placeholder="name@example.com">
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
-                </div>
+      .topbar {
+        height: 82px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 max(5vw, 24px)
+      }
 
-                <!-- Subject Field -->
-                <div class="mb-3">
-                    <label for="subject" class="form-label">Subject</label>
-                    <input type="text" id="subject" th:field="*{subject}" 
-                           class="form-control" th:errorclass="is-invalid" placeholder="How can we help?">
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></div>
-                </div>
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: -.03em
+      }
 
-                <!-- Message Field -->
-                <div class="mb-3">
-                    <label for="message" class="form-label">Message</label>
-                    <textarea id="message" th:field="*{message}" rows="5" 
-                              class="form-control" th:errorclass="is-invalid" placeholder="Write your message here..."></textarea>
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></div>
-                </div>
+      .brand img {
+        width: 58px;
+        height: 58px;
+        object-fit: contain
+      }
 
-                <button id="submitBtn"  type="submit" class="btn btn-primary w-100">
-                    <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                    <span id="btnText">Send Message</span>
-                </button>
-            </form>
-        </div>
-    </body>
+      .brand span {
+        font-size: 17px;
+        line-height: 1.15
+      }
 
-    <script>
-        function showHourglass() {
-            // 1. Change cursor to hourglass across the whole screen
-            document.body.classList.add('waiting');
+      .brand small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: #8a6a2c;
+        margin-top: 5px
+      }
 
-            // 2. Disable the button to prevent double-clicks
-            const btn = document.getElementById('submitBtn');
-            btn.disabled = true;
+      .toplink {
+        font-size: 14px;
+        text-decoration: none;
+        color: var(--navy);
+        font-weight: 650
+      }
 
-            // 3. Show spinner and update button text
-            document.getElementById('btnSpinner').classList.remove('d-none');
-            document.getElementById('btnText').textContent = 'Processing...';
+      .toplink:hover {
+        text-decoration: underline
+      }
+
+      .layout {
+        max-width: 1120px;
+        margin: 54px auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 1fr minmax(360px, 470px);
+        gap: 70px;
+        align-items: center
+      }
+
+      .intro {
+        padding: 18px 0
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #93651a;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .16em;
+        text-transform: uppercase
+      }
+
+      .eyebrow:before {
+        content: "";
+        width: 25px;
+        height: 2px;
+        background: var(--gold)
+      }
+
+      h1 {
+        font-family: Georgia, serif;
+        font-weight: 500;
+        color: var(--navy);
+        font-size: clamp(42px, 5.2vw, 65px);
+        line-height: 1.03;
+        letter-spacing: -.04em;
+        margin: 22px 0
+      }
+
+      .intro p {
+        font-size: 17px;
+        line-height: 1.75;
+        color: #536274;
+        max-width: 490px
+      }
+
+      .promise {
+        display: grid;
+        gap: 17px;
+        margin-top: 34px
+      }
+
+      .promise-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        color: #31445b;
+        font-size: 14px;
+        font-weight: 600
+      }
+
+      .check {
+        width: 29px;
+        height: 29px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #f4e8ce;
+        color: #93651a;
+        font-weight: 900
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid #e8e6e0;
+        border-radius: 22px;
+        padding: 34px;
+        box-shadow: 0 18px 55px rgba(16, 39, 70, .09)
+      }
+
+      .card h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 27px;
+        letter-spacing: -.03em
+      }
+
+      .sub {
+        margin: 8px 0 25px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55
+      }
+
+      .field {
+        margin: 17px 0
+      }
+
+      .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263b54;
+        margin-bottom: 8px
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        border: 1px solid #d8dee6;
+        border-radius: 10px;
+        padding: 13px 14px;
+        font: inherit;
+        font-size: 14px;
+        color: var(--ink);
+        background: #fff;
+        outline: none;
+        transition: border .15s, box-shadow .15s
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: #bd8727;
+        box-shadow: 0 0 0 3px rgba(231, 165, 43, .16)
+      }
+
+      .field textarea {
+        resize: vertical;
+        min-height: 84px
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px
+      }
+
+      .hint {
+        font-size: 11px;
+        color: #8793a1;
+        margin-top: 6px
+      }
+
+      .consent {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #667487;
+        margin: 19px 0
+      }
+
+      .consent input {
+        margin-top: 2px;
+        accent-color: var(--navy)
+      }
+
+      .consent a {
+        color: var(--navy);
+        font-weight: 700
+      }
+
+      .submit {
+        width: 100%;
+        border: 0;
+        border-radius: 11px;
+        padding: 15px 18px;
+        background: var(--navy);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 7px 18px rgba(16, 39, 70, .18);
+        transition: transform .15s, background .15s
+      }
+
+      .submit:hover {
+        background: var(--navy2);
+        transform: translateY(-1px)
+      }
+
+      .signin {
+        text-align: center;
+        color: #6b7786;
+        font-size: 13px;
+        margin: 19px 0 0
+      }
+
+      .signin a {
+        color: var(--navy);
+        font-weight: 800;
+        text-decoration: none
+      }
+
+      .notice {
+        display: none;
+        padding: 13px 14px;
+        border-radius: 10px;
+        background: #eef7f0;
+        color: #23633a;
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0 0 17px
+      }
+
+      .notice.show {
+        display: block
+      }
+
+      .foot {
+        text-align: center;
+        padding: 8px 20px 34px;
+        color: #8b96a3;
+        font-size: 11px
+      }
+
+      .foot strong {
+        color: #6c7887
+      }
+
+      @media(max-width:850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          max-width: 600px;
+          margin: 34px auto
         }
+
+        .intro {
+          padding: 0
+        }
+
+        .intro p {
+          max-width: unset
+        }
+
+        .promise {
+          grid-template-columns: 1fr 1fr
+        }
+
+        .card {
+          padding: 28px
+        }
+      }
+
+      @media(max-width:520px) {
+        .topbar {
+          height: 72px;
+          padding: 0 17px
+        }
+
+        .brand img {
+          width: 48px;
+          height: 48px
+        }
+
+        .brand span {
+          font-size: 14px
+        }
+
+        .toplink {
+          font-size: 12px
+        }
+
+        .layout {
+          padding: 0 16px;
+          margin: 28px auto
+        }
+
+        .intro h1 {
+          font-size: 43px
+        }
+
+        .intro p {
+          font-size: 15px
+        }
+
+        .promise {
+          grid-template-columns: 1fr;
+          gap: 12px
+        }
+
+        .card {
+          padding: 23px 19px;
+          border-radius: 17px
+        }
+
+        .two {
+          grid-template-columns: 1fr;
+          gap: 0
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+        <a class="brand" th:href="@{/}"><img th:src="@{/image/phd.png}" alt="PhD Sharing Their Journey logo"><span>PhD<small>Sharing Their Journey</small></span></a><a class="toplink" th:href="@{/}">← Back to home</a>
+    </header>
+    <main class="layout">
+      <section class="intro">
+        <div class="eyebrow">Your story matters</div>
+        <h1>Every journey<br>has a story.</h1>
+        <p>Join a community that celebrates the people, lessons, milestones, and moments behind every path. Create your account and start sharing your journey.</p>
+        <div class="promise">
+          <div class="promise-item"><span class="check">✓</span> Share your story at your pace</div>
+          <div class="promise-item"><span class="check">✓</span> Discover inspiring journeys</div>
+          <div class="promise-item"><span class="check">✓</span> Connect through real experiences</div>
+          <div class="promise-item"><span class="check">✓</span> Celebrate every milestone</div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="signup-title">
+        <h2 id="signup-title">Create your account</h2>
+        <p class="sub">A few details to get your journey started.</p>
+        <div id="notice" class="notice" role="status">Thanks for signing up! This demo form is ready to connect to your membership system. Your details have not been sent or stored.</div>
+        <form id="signupForm">
+          <div class="two">
+            <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" placeholder="First name" required></div>
+            <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" placeholder="Last name" required></div>
+          </div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="password">Create password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+            <div class="hint">Use at least 8 characters.</div>
+          </div>
+          <div class="field"><label for="interest">What brings you here? <span style="font-weight:400;color:#8793a1">(optional)</span></label><select id="interest" name="interest">
+              <option value="">Choose an option</option>
+              <option>Share my personal journey</option>
+              <option>Read and discover stories</option>
+              <option>Connect with the community</option>
+              <option>Support and encourage others</option>
+            </select></div>
+          <label class="consent"><input type="checkbox" id="agree" required><span>I agree to the <a href="#terms">Terms of Use</a> and acknowledge the <a href="#privacy">Privacy Policy</a>.</span></label>
+          <button class="submit" type="submit">Sign up <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="signin">Already have an account? <a href="/login">Log in</a></p>
+      </section>
+    </main>
+    <footer class="foot">© <span id="year"></span> <strong>PhD – Sharing Their Journey</strong>. Every story deserves to be heard.</footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!this.reportValidity()) return;
+        document.getElementById('notice').classList.add('show');
+        document.getElementById('notice').scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      });
     </script>
+  </body>
 </html>

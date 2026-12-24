@@ -40,7 +40,8 @@ public class VideoController {
                     "YouTube API error (" + e.getMessage() + "). "
                     + "Check your API key, channel ID and quota.");
         }
-        return "channel";
+         //return "channel";
+        return "videos";
     }
 
 }
