@@ -47,106 +47,28 @@
                     <option>Career</option>
                     <option>Community</option>
                 </select></div>
+            
+            
+      
+            
+            
+            
+            
             <div class="grid" id="grid">
-                <article class="video-card" data-cat="Personal Growth" data-words="finding my voice confidence growth">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
+                <article th:each="video : ${videosList}" class="video-card" data-cat="Personal Growth" data-words="finding my voice confidence growth">
+                  
                     <div class="card-body">
-                        <div class="tag">Personal growth</div>
-                        <h3>Finding My Voice</h3>
-                        <p>A story about confidence, courage, and learning to speak up.</p>
-                        <div class="card-foot"><span>Community interview</span><span>Watch story →</span></div>
+                        <div class="tag"> 
+                            <img th:src="${video.thumbnail}" th:alt="${video.title}" loading="lazy" class="card-img-top">
+                            <div class="play" th:data-video-id="${video.id}">&#9654;
+                      </div>
+                        </div>
+                        <h3 th:text="${video.description}">Finding My Voice</h3>
+                        <p th:text="${video.description}"> A story about confidence, courage, and learning to speak up.</p>
+                        <div class="card-foot"><span th:text=${video.formattedDate}>Community interview</span></div>
                     </div>
                 </article>
-                <article class="video-card" data-cat="Education" data-words="the road through education learning student">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Education</div>
-                        <h3>The Road Through Education</h3>
-                        <p>Reflections on learning, persistence, and reaching milestones.</p>
-                        <div class="card-foot"><span>Journey spotlight</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Career" data-words="building career purpose work professional">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Career</div>
-                        <h3>Building a Career with Purpose</h3>
-                        <p>Taking chances, navigating change, and finding meaningful work.</p>
-                        <div class="card-foot"><span>Career story</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Community" data-words="stronger together support connection belonging">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Community</div>
-                        <h3>Stronger Together</h3>
-                        <p>How encouragement and connection can make a difference.</p>
-                        <div class="card-foot"><span>Community voices</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Personal Growth" data-words="starting new chapter fresh start resilience">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Personal growth</div>
-                        <h3>Starting a New Chapter</h3>
-                        <p>An honest look at fresh starts, resilience, and what comes next.</p>
-                        <div class="card-foot"><span>Journey spotlight</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Education" data-words="lessons carry forward mentors advice">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Education</div>
-                        <h3>Lessons I Carry Forward</h3>
-                        <p>Wisdom and encouragement for those following a similar path.</p>
-                        <div class="card-foot"><span>Community interview</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Career" data-words="turning point change direction opportunity">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Career</div>
-                        <h3>The Turning Point</h3>
-                        <p>A defining moment that opened the door to a new opportunity.</p>
-                        <div class="card-foot"><span>Personal story</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Community" data-words="why share story community inspiration">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Community</div>
-                        <h3>Why We Share Our Stories</h3>
-                        <p>Discover how one person's experience can inspire another.</p>
-                        <div class="card-foot"><span>Community voices</span><span>Watch story →</span></div>
-                    </div>
-                </article>
-                <article class="video-card" data-cat="Personal Growth" data-words="small steps big changes goals progress">
-                    <div class="poster">
-                        <div class="play">▶</div><span class="duration">Video</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="tag">Personal growth</div>
-                        <h3>Small Steps, Big Changes</h3>
-                        <p>Celebrating progress, patience, and the value of each step.</p>
-                        <div class="card-foot"><span>Journey spotlight</span><span>Watch story →</span></div>
-                    </div>
-                </article>
+           
             </div>
             <div class="empty" id="empty">No videos match. Try another search or topic.</div>
             <section class="cta">
@@ -180,5 +102,10 @@
             document.getElementById('year').textContent = new Date().getFullYear();
         </script>
         <script th:src="@{/js/youtube.js?ver=35}"></script>
+          <script th:inline="javascript">
+        const firstVideoId = [[${firstVideo.id
+        }
+        ]];
+    </script>
     </body>
 </html>
