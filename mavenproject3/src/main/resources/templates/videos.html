@@ -57,8 +57,8 @@
             <div class="grid" id="grid">
                 <article th:each="video : ${videosList}" class="video-card" data-cat="Personal Growth" data-words="finding my voice confidence growth">
                   
-                    <div class="card-body">
-                        <div class="tag"> 
+                    <div class="card-body" style="height: 200px;">
+                        <div class="tag thumb"> 
                             <img th:src="${video.thumbnail}" th:alt="${video.title}" loading="lazy" class="card-img-top">
                             <div class="play" th:data-video-id="${video.id}">&#9654;
                       </div>
