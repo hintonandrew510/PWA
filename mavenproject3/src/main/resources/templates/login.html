@@ -11,6 +11,7 @@
     </head>
     <body>
         <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
+       <div th:replace="~{fragments/headersection :: headersection}"></div>
         <div th:replace="~{fragments/nav :: navbar}"></div>
         <div class="container mt-5" style="max-width: 600px;">
             <h2 class="mb-4">Login</h2>
