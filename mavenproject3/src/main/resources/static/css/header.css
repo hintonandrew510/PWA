@@ -1,0 +1,22 @@
+.search-expand-form {
+  position: relative;
+}
+
+.search-input {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border: none;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.2s ease, padding 0.3s ease;
+}
+
+/* Expands when the form has the 'active' class or input is focused */
+.search-expand-form.active .search-input,
+.search-input:focus {
+  width: 220px;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  opacity: 1;
+  border: 1px solid #ced4da;
+}
