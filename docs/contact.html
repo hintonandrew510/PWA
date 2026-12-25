@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- saved from url=(0029)http://localhost:8082/contact -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Watch PhD scholars share their academic journeys and sign up to share yours.">
+        <title>PhDs Sharing Their Journey</title>
+        <link rel="stylesheet" href="./contact_files/home.css">  
+        <link rel="stylesheet" href="./contact_files/contact.css">
+    </head>
+    <body>
+      
+
+
+        <main>
+
+
+
+
+            <section class="signup-wrap" id="signup">
+                <div class="signup-intro">
+                    <div class="eyebrow">Your story matters</div>
+                    <h2>Sign up to share your journey.</h2>
+                    <p>Are you a current PhD student, candidate, researcher or graduate? Tell us a little about yourself and we may contact you about a video feature.</p>
+                    <ul>
+                        <li>Share your research and experiences.</li>
+                        <li>Encourage students considering a PhD.</li>
+                        <li>Connect with a wider academic community.</li>
+                    </ul>
+                </div>
+                <form action="http://localhost:8082/contact" method="post"><input type="hidden" name="_csrf" value="LhD-NIrQYHfhXYpRPlTX1JZyL4jG-egKmTnvgUua8B_afFngHXPMA-_pVhHMZb5nXHnj4fQTArCjzNgnqQ_a4C-rlCbjT2vR">
+
+                
+
+                    <h2 style="font-size:23px">Guest sign-up</h2>
+                    <label for="name">Full name *</label>
+                    <input autocomplete="name" required="" placeholder="Your full name" id="name" name="name" value="">
+                    <label for="email">Email address *</label>
+                    <input type="email" autocomplete="email" required="" placeholder="you@example.com" id="email" name="email" value="">
+                    <label for="role">Your current status *</label>
+                    <select required="" id="status" name="status">
+                        <option value="">Choose one</option>
+                        <option value="Current PhD student">Current PhD student</option>
+                        <option value="PhD candidat">PhD candidate</option>
+                        <option value="PhD graduate">PhD graduate</option>
+                        <option value="Researcher">Researcher / Academic</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="university">University or institution *</label>
+                    <input placeholder="Your institution" required="" id="university" name="university" value="">
+                    <label for="field">Research area</label>
+                    <input required="" placeholder="e.g. Education, Engineering, Biology" id="researcharea" name="researcharea" value="">
+                    <label for="story">A little about your journey</label>
+                    <textarea placeholder="What would you like people to know about your PhD experience?" id="message" name="message"></textarea>
+                    <label for="howtoparticipate">How would you like to participate?</label>
+                    <select required="" id="howtoparticipate" name="howtoparticipate">
+                        <option value="Video interview">Video interview</option>
+                        <option value="Submit a recorded vide">Submit a recorded video</option>
+                        <option value="Written story">Written story</option>
+                        <option value="I'm not sure yet">I'm not sure yet</option>
+                    </select>
+                    <button class="button" type="submit">Submit sign-up</button>
+                    <p class="notice">This demo form does not send or store personal information. Connect it to a secure form service or website backend before publishing.</p>
+                    <div id="formMessage" role="status" aria-live="polite"></div>
+                </form>
+            </section>
+
+
+        </main>
+
+        <footer>© 2026 PhDs Sharing Their Journey · Every journey matters. Every story inspires.</footer>
+
+
+    
+
+</body></html>
