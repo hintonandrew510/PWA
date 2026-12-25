@@ -52,7 +52,7 @@ public class SecurityConfiguration {
                 // 1. Allow public pages
                 // 1. Allow unauthenticated access to H2 console
                 .requestMatchers(PathRequest.toH2Console()).permitAll()
-                .requestMatchers("/", "/error","/channel", "/h2-console/**", "/contact", "/contact2", "/public/**").permitAll()
+                .requestMatchers("/", "/error","/channel", "/h2-console/**", "/contact", "/thankyou", "/public/**").permitAll()
                 // 2. Allow static resources so Thymeleaf styling/scripts load for guests
                 .requestMatchers("/css/**", "/js/**", "/image/**", "/webjars/**").permitAll()
                 // 3. Require login for everything else

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
         <meta charset="UTF-8">
@@ -9,15 +9,17 @@
         <link rel="stylesheet" th:href="@{/css/contact.css}">
     </head>
     <body>
-
-
-
-        <main>
-
-
-
-
-            <section class="signup-wrap" id="signup">
+    <header>
+      <div class="wrap nav">
+        <a class="brand" th:href="@{/}" aria-label="PhD home">
+          
+                 <img th:src="@{/image/phd_icon.png}" alt="Company Logo" width="200" />
+            <span><strong>PhD</strong><small>Sharing Their Journey</small></span></a>
+     
+            </div>
+    </header>
+   <main>
+       <section class="signup-wrap" id="signup">
                 <div class="signup-intro">
                     <div class="eyebrow">Your story matters</div>
                     <h2>Sign up to share your journey.</h2>

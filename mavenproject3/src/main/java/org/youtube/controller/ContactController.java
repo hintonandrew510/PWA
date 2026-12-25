@@ -34,6 +34,12 @@ public class ContactController {
     }
     
     
+      @GetMapping("/thankyou")
+    public String showThankYou(Model model) {
+        
+        return "phd_signup_thank_you";
+    }
+    
     @GetMapping("/contact2")
     public String showContactForm2(Model model) {
         model.addAttribute("contactForm", new ContactForm());
@@ -55,7 +61,7 @@ public class ContactController {
          }
 
         redirectAttributes.addFlashAttribute("successMessage", "Thank you! Your message has been sent.");
-        return "redirect:/contact";
+        return "redirect:/thankyou";
     }
 
 }
