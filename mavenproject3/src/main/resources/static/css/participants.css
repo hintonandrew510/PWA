@@ -1,0 +1,437 @@
+
+      :root {
+        --navy: #10213d;
+        --blue: #285785;
+        --gold: #f2b84b;
+        --ink: #18263b;
+        --muted: #64748b;
+        --bg: #f4f7fb;
+        --line: #e1e8f0
+      }
+
+      * {
+        box-sizing: border-box
+      }
+
+      html {
+        scroll-behavior: smooth
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif
+      }
+
+      header {
+        background: var(--navy);
+        color: #fff;
+        padding: 18px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap
+      }
+
+      .brand {
+        font-weight: 800;
+        font-size: 19px
+      }
+
+      nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px
+      }
+
+      .hero {
+        background: linear-gradient(125deg, #10213d, #315f8d);
+        color: white;
+        text-align: center;
+        padding: 78px 20px
+      }
+
+      .eyebrow {
+        color: var(--gold);
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 12px
+      }
+
+      h1 {
+        font-size: clamp(36px, 6vw, 62px);
+        max-width: 850px;
+        margin: 16px auto;
+        line-height: 1.06
+      }
+
+      .hero p {
+        max-width: 690px;
+        margin: 0 auto 26px;
+        color: #e3ebf5;
+        font-size: 18px;
+        line-height: 1.6
+      }
+
+      .btn {
+        display: inline-block;
+        border: 0;
+        border-radius: 8px;
+        padding: 13px 20px;
+        background: var(--gold);
+        color: #17243a;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer
+      }
+
+      .btn.alt {
+        background: transparent;
+        color: #fff;
+        border: 1px solid #ffffff80;
+        margin-left: 8px
+      }
+
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: 52px 22px 72px
+      }
+
+      section {
+        scroll-margin-top: 20px
+      }
+
+      .section-title {
+        margin-bottom: 20px
+      }
+
+      h2 {
+        font-size: 30px;
+        margin: 0 0 8px
+      }
+
+      .muted {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0
+      }
+
+      .feature {
+        display: grid;
+        grid-template-columns: 1.6fr .8fr;
+        gap: 22px
+      }
+
+      .player {
+        background: #0b1424;
+        color: #fff;
+        border-radius: 15px;
+        overflow: hidden
+      }
+
+      .player video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+        background: #080d16
+      }
+
+      .player-info {
+        padding: 18px 20px
+      }
+
+      .player-info h3 {
+        margin: 0 0 7px
+      }
+
+      .player-info p {
+        margin: 0;
+        color: #cbd5e1;
+        line-height: 1.5;
+        font-size: 14px
+      }
+
+      .intro-card,
+      .story,
+      .signup-form {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px
+      }
+
+      .intro-card {
+        padding: 24px
+      }
+
+      .intro-card h3 {
+        margin: 12px 0
+      }
+
+      .intro-card p {
+        color: var(--muted);
+        line-height: 1.6
+      }
+
+      .pill {
+        display: inline-block;
+        background: #edf3fa;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 20px;
+        padding: 6px 10px
+      }
+
+      .stories {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 22px
+      }
+
+      .story {
+        overflow: hidden
+      }
+
+      .thumb {
+        aspect-ratio: 16/9;
+        background: linear-gradient(135deg, #203c61, #6087ad);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 38px
+      }
+
+      .story-content {
+        padding: 17px
+      }
+
+      .story h3 {
+        font-size: 17px;
+        margin: 0 0 7px
+      }
+
+      .story p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0
+      }
+
+      .signup-layout {
+        display: grid;
+        grid-template-columns: .85fr 1.15fr;
+        gap: 24px;
+        margin-top: 62px
+      }
+
+      .signup-copy {
+        background: var(--navy);
+        color: white;
+        border-radius: 15px;
+        padding: 28px
+      }
+
+      .signup-copy h2 {
+        line-height: 1.15
+      }
+
+      .signup-copy p,
+      .signup-copy li {
+        color: #d7e1ee;
+        line-height: 1.6
+      }
+
+      .signup-form {
+        padding: 26px
+      }
+
+      .signup-form h3 {
+        font-size: 22px;
+        margin: 0 0 8px
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        font-size: 13px;
+        margin: 14px 0 6px
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px;
+        font: inherit;
+        background: #fff;
+        color: var(--ink)
+      }
+
+      textarea {
+        min-height: 90px;
+        resize: vertical
+      }
+
+      .signup-form button {
+        width: 100%;
+        margin-top: 18px;
+        font-size: 15px
+      }
+
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5
+      }
+
+      .message {
+        font-weight: bold;
+        color: #17643b;
+        margin-top: 12px
+      }
+
+      .admin {
+        margin-top: 64px
+      }
+
+      .admin-panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px
+      }
+
+      .warning {
+        background: #fff6e5;
+        border: 1px solid #f1d59e;
+        border-radius: 8px;
+        padding: 12px;
+        color: #765316;
+        font-size: 13px;
+        line-height: 1.5
+      }
+
+      .tools {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 16px 0
+      }
+
+      .tools input {
+        flex: 1;
+        min-width: 210px
+      }
+
+      .tools button,
+      .mini {
+        border: 0;
+        border-radius: 7px;
+        background: #eaf0f7;
+        color: var(--ink);
+        font-weight: bold;
+        padding: 10px 13px;
+        cursor: pointer
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 15px
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 760px
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 11px 9px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        vertical-align: top
+      }
+
+      th {
+        background: #f7f9fc;
+        color: #52647b
+      }
+
+      td select,
+      td input {
+        min-width: 115px;
+        padding: 8px;
+        margin: 0;
+        font-size: 12px
+      }
+
+      .empty {
+        background: #f7f9fc;
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+        border-radius: 9px
+      }
+
+      .stats {
+        font-size: 14px;
+        color: var(--muted)
+      }
+
+      footer {
+        background: #0b172b;
+        color: #cbd5e1;
+        text-align: center;
+        padding: 28px 18px;
+        font-size: 13px
+      }
+
+      @media(max-width:800px) {
+
+        .feature,
+        .signup-layout {
+          grid-template-columns: 1fr
+        }
+
+        .stories {
+          grid-template-columns: 1fr 1fr
+        }
+      }
+
+      @media(max-width:520px) {
+        header {
+          justify-content: center
+        }
+
+        nav {
+          justify-content: center;
+          gap: 14px
+        }
+
+        .stories {
+          grid-template-columns: 1fr
+        }
+
+        .hero {
+          padding: 58px 18px
+        }
+
+        .btn.alt {
+          margin: 10px 0 0
+        }
+      }

@@ -1,5 +1,5 @@
 
-DROP TABLE IF EXISTS participants CASCADE;
+--DROP TABLE IF EXISTS participants CASCADE;
 
 
 CREATE TABLE IF NOT EXISTS participants (

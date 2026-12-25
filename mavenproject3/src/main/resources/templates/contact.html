@@ -9,7 +9,7 @@
         <link rel="stylesheet" th:href="@{/css/contact.css}">
     </head>
     <body>
-      
+
 
 
         <main>
@@ -28,9 +28,12 @@
                         <li>Connect with a wider academic community.</li>
                     </ul>
                 </div>
+                <!-- Success Alert (shown after redirect) -->
+                <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}"></div>
+
                 <form th:action="@{/contact}" th:object="${contactForm}" method="post" >
 
-                
+
 
                     <h2 style="font-size:23px">Guest sign-up</h2>
                     <label for="name">Full name *</label>

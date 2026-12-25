@@ -1,45 +1,80 @@
 <!DOCTYPE html>
 <html xmlns:th="http://thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Participants Management</title>
-   <th:block th:replace="~{fragments/header :: head-css}"></th:block>
+    <head>
+        <meta charset="UTF-8">
+        <title>Participants Management</title>
+        <link rel="stylesheet" th:href="@{/css/participants.css}">
+        <link href="https://cdn.datatables.net/v/dt/dt-3.1.8/datatables.min.css" rel="stylesheet">
+        
+         <link href="https://cdn.datatables.net/buttons/4.1.4/css/buttons.dataTables.min.css" rel="stylesheet">
+        
+        <script src="https://cdn.datatables.net/v/dt/dt-3.1.8/datatables.min.js" ></script>
+         <script src="https://cdn.datatables.net/buttons/4.1.4/js/dataTables.buttons.min.js" ></script>
+       
+        
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    </head>
+    <body class="container py-5">
+        <header>
+            <div class="brand">PhDs Sharing Their Journey</div>
+            <nav aria-label="Main navigation">
+                <a href="#videos">Home</a>
+
+
+        </header>
+
+
+        <section class="admin" id="admin">
+            <div class="section-title">
+                <h2>Admin · Registered users</h2>
+                <p class="muted">Review sign-ups and track guest interview progress.</p>
+            </div>
+            <div class="admin-panel">
+                <table id="myTable" class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${participants}">
+                            <td th:text="${p.id}"></td>
+                            <td th:text="${p.username}"></td>
+                            <td th:text="${p.email}"></td>
+                            <td>
+                                <!-- Generates /people/edit/1 -->
+                                <a th:href="@{/participants/edit/{id}(id=${p.id})}">Edit</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(participants)}">
+                            <td colspan="4" class="text-center text-muted">No records found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+
+    </body>
+    <script>
+// Initialise a DataTable
+        //const table = new DataTable('#myTable', {
+            // Options
+      //  });
+
+new DataTable('#myTable', {
+	layout: {
+		topStart: {
+			buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+		}
+	}
+});
     
-</head>
-<body class="container py-5">
-            <!-- Replaces this div completely with the <nav> tag from fragments/nav.html -->
-       <div th:replace="~{fragments/headersection :: headersection}"></div>
-            <div th:replace="~{fragments/nav :: navbar}"></div>
-    <h2 class="mb-4">Add</h2>
 
-
-    <h2 class="mb-3">Saved Participants</h2>
-
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="p : ${participants}">
-                <td th:text="${p.id}"></td>
-                <td th:text="${p.username}"></td>
-                <td th:text="${p.email}"></td>
-               <td>
-                <!-- Generates /people/edit/1 -->
-                <a th:href="@{/participants/edit/{id}(id=${p.id})}">Edit</a>
-            </td>
-            </tr>
-            <tr th:if="${#lists.isEmpty(participants)}">
-                <td colspan="4" class="text-center text-muted">No records found.</td>
-            </tr>
-        </tbody>
-    </table>
-
-</body>
+    </script>
 </html>
