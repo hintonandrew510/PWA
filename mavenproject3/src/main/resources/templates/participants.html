@@ -37,6 +37,7 @@
                             <th>ID</th>
                             <th>Name</th>
                             <th>Email</th>
+                            <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -45,6 +46,8 @@
                             <td th:text="${p.id}"></td>
                             <td th:text="${p.username}"></td>
                             <td th:text="${p.email}"></td>
+                             <td th:text="${p.status}"></td>
+                            
                             <td>
                                 <!-- Generates /people/edit/1 -->
                                 <a th:href="@{/participants/edit/{id}(id=${p.id})}">Edit</a>
