@@ -12,6 +12,7 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -46,11 +47,12 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                //
                 .authorizeHttpRequests(auth -> auth
                 // 1. Allow public pages
                 // 1. Allow unauthenticated access to H2 console
                 .requestMatchers(PathRequest.toH2Console()).permitAll()
-                .requestMatchers("/", "/channel", "/h2-console/**", "/contact", "/public/**").permitAll()
+                .requestMatchers("/", "/error","/channel", "/h2-console/**", "/contact", "/contact2", "/public/**").permitAll()
                 // 2. Allow static resources so Thymeleaf styling/scripts load for guests
                 .requestMatchers("/css/**", "/js/**", "/image/**", "/webjars/**").permitAll()
                 // 3. Require login for everything else
@@ -71,6 +73,7 @@ public class SecurityConfiguration {
                 .logout(logout -> logout
                 .logoutSuccessUrl("/")
                 .permitAll()
+                        
                 );
 
         return http.build();

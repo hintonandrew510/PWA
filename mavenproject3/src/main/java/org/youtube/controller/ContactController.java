@@ -33,6 +33,13 @@ public class ContactController {
         return "contact";
     }
     
+    
+    @GetMapping("/contact2")
+    public String showContactForm2(Model model) {
+        model.addAttribute("contactForm", new ContactForm());
+        return "test";
+    }
+    
      @PostMapping("/contact")
     public String submitContactForm(@Valid @ModelAttribute("contactForm") ContactForm contactForm,
                                     BindingResult bindingResult,

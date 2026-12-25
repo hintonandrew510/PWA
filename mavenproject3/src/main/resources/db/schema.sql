@@ -7,6 +7,10 @@ CREATE TABLE IF NOT EXISTS participants (
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL,
     note VARCHAR(2000) NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(200) NOT NULL,
+    university VARCHAR(200) NOT NULL,
+    researcharea VARCHAR(200) NOT NULL,
+    howtoparticipate VARCHAR(200) NOT NULL
 );
 

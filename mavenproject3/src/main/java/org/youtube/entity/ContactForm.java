@@ -26,18 +26,35 @@ import jakarta.validation.constraints.Size;
 //@Data // Generates getters, setters, toString, equals, hashCode, and a required-args constructor
 public class ContactForm {
 
-  
     @NotBlank(message = "Name is required")
     private String name;
     @NotBlank(message = "Email is required")
     @Email(message = "Please enter a valid email address")
     private String email;
-    @NotBlank(message = "Subject is required")
-    private String subject;
+  
 
     @NotBlank(message = "Message is required")
     @Size(min = 10, message = "Message must be at least 10 characters")
     private String message;
- 
+
+    @NotBlank(message = "status is required")
+    @Size(max = 200, message = "status 50 characters")
+
+    private String status;
+
+    @NotBlank(message = "university is required")
+    @Size(max = 200, message = "university 50 characters")
+
+    private String university;
+
+    @NotBlank(message = "researcharea is required")
+    @Size(max = 200, message = "researcharea 50 characters")
+
+    private String researcharea;
+
+    @NotBlank(message = "howtoparticipate is required")
+    @Size(max = 200, message = "howtoparticipate 200 characters")
+
+    private String howtoparticipate;
 
 }

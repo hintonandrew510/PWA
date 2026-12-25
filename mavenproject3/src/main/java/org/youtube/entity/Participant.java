@@ -44,17 +44,35 @@ public class Participant {
     @Size(max = 100, message = "Email must be under 100 characters")
     @Column(nullable = false, length = 100)
     private String email;
-    
- 
-   
-    @Size(max = 200, message = "note must be under 2000 characters")
+
+    @Size(max = 2000, message = "note must be under 2000 characters")
     @Column(nullable = true, length = 2000)
     private String note;
-    
-    //note
 
+    //note
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
+    @NotBlank(message = "status is required")
+    @Size(max = 200, message = "status 50 characters")
+    @Column(nullable = false, unique = true, length = 200)
+    private String status;
+
+    @NotBlank(message = "university is required")
+    @Size(max = 200, message = "university 50 characters")
+    @Column(nullable = false, unique = true, length = 200)
+    private String university;
+
+    @NotBlank(message = "researcharea is required")
+    @Size(max = 200, message = "researcharea 50 characters")
+    @Column(nullable = false, unique = true, length = 200)
+    private String researcharea;
+
+    @NotBlank(message = "howtoparticipate is required")
+    @Size(max = 200, message = "howtoparticipate 200 characters")
+    @Column(nullable = false, unique = true, length = 200)
+    private String howtoparticipate;
+
+    
 }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Watch PhD scholars share their academic journeys and sign up to share yours.">
+        <title>PhDs Sharing Their Journey</title>
+        <link rel="stylesheet" th:href="@{/css/home.css}">  
+        <link rel="stylesheet" th:href="@{/css/contact.css}">
+    </head>
+  
+
+    <body>
+
+        <form th:action="@{/contact}" th:object="${contactForm}" method="post" novalidate>
+
+
+
+            <h2 style="font-size:23px">Guest sign-up</h2>
+            <label for="name">Full name *</label>
+            <input th:field="*{name}" autocomplete="name" required placeholder="Your full name">
+            <label for="email">Email address *</label>
+            <input th:field="*{email}"  type="email" autocomplete="email" required placeholder="you@example.com">
+            <label for="role">Your current status *</label>
+            <select th:field="*{status}" required>
+                <option value="">Choose one</option>
+                <option value="Current PhD student">Current PhD student</option>
+                <option value="PhD candidat">PhD candidate</option>
+                <option value="PhD graduate">PhD graduate</option>
+                <option  value="Researcher">Researcher / Academic</option>
+                <option value="Other">Other</option>
+            </select>
+            <label for="university">University or institution *</label>
+            <input th:field="*{university}"  placeholder="Your institution" required>
+            <label for="field">Research area</label>
+            <input th:field="*{researcharea}" required placeholder="e.g. Education, Engineering, Biology">
+            <label for="story">A little about your journey</label>
+            <textarea th:field="*{message}" placeholder="What would you like people to know about your PhD experience?"></textarea>
+            <label for="howtoparticipate">How would you like to participate?</label>
+            <select required th:field="*{howtoparticipate}" >
+                <option value="Video interview">Video interview</option>
+                <option value="Submit a recorded vide">Submit a recorded video</option>
+                <option value="Written story">Written story</option>
+                <option value="I'm not sure yet">I'm not sure yet</option>
+            </select>
+            <button class="button" type="submit">Submit sign-up</button>
+            <p class="notice">This demo form does not send or store personal information. Connect it to a secure form service or website backend before publishing.</p>
+            <div id="formMessage" role="status" aria-live="polite"></div>
+        </form>
+
+
+    </body>
+</html>

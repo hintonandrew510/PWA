@@ -84,7 +84,7 @@ public class EmailServiceImpl implements EmailService {
        Message message = new MimeMessage(session);
         message.setFrom(new InternetAddress(from));
         message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
-        message.setSubject(emailEntity.getSubject());
+        message.setSubject("todo subject");
         message.setText(template);
 
         Transport.send(message);
@@ -92,9 +92,18 @@ public class EmailServiceImpl implements EmailService {
         Participant participant = Participant.builder()
                 .username(emailEntity.getName())
                 .note(emailEntity.getMessage())
+                .status(emailEntity.getStatus())
+                .university(emailEntity.getUniversity())
+                .researcharea(emailEntity.getResearcharea())
+                .howtoparticipate(emailEntity.getHowtoparticipate())
                 .email(emailEntity.getEmail()).build();
         participantService.save(participant);
-        
+        /*
+           status VARCHAR(200) NOT NULL,
+    university VARCHAR(200) NOT NULL,
+    researcharea VARCHAR(200) NOT NULL,
+    howtoparticipate VARCHAR(200) NOT NULL
+        */
         
         } catch (Exception ex) {
             throw new EmailException(ex.getMessage());
