@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thank You | PhDs Sharing Their Journey</title>
 <meta name="description" content="Thank you for signing up to share your PhD journey.">
+
 <style>
 :root{--navy:#142b4a;--blue:#2865a6;--gold:#e9b44c;--ink:#243247;--muted:#66758a;--paper:#f5f7fa}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;line-height:1.6}
@@ -27,6 +28,7 @@ h1{color:var(--navy);font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12;margin:
 footer{background:#0d2038;color:#d8e1ec;padding:25px 0;font-size:.86rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}.copyright{color:#aebdce}
 @media(max-width:650px){.nav{padding:17px 0;align-items:flex-start;flex-direction:column}nav{gap:14px;flex-wrap:wrap}.thank-you{padding:32px 22px}}
 </style>
+<link rel="stylesheet" th:href="@{/css/home.css}"> 
 </head>
 <body>
     <header>
@@ -42,7 +44,7 @@ footer{background:#0d2038;color:#d8e1ec;padding:25px 0;font-size:.86rem}.footer-
 <main><section class="thank-you" aria-labelledby="thank-you-title">
 <div class="check" aria-hidden="true">✓</div>
 <div class="eyebrow">Submission received</div>
-<h1 id="thank-you-title">Thank you for sharing your journey!</h1>
+<h2 id="thank-you-title">Thank you for sharing your journey!</h2>
 <p class="intro">We appreciate your interest in PhDs Sharing Their Journey. Your willingness to share your experiences can encourage, inform, and inspire other scholars.</p>
 <div class="next"><h2>What happens next?</h2><ul>
 <li>Our team will review the information you submitted.</li>
