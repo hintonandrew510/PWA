@@ -46,7 +46,11 @@
             <div class="admin-panel">
                 <table id="myTable" class="table table-bordered table-striped">
                     <thead class="table-dark">
+                        <tr>
+                            <th></th>
+                            <th></th>
 
+                        </tr>
                     </thead>
                     <tbody>
                         <tr th:each="p : ${participants}">
@@ -89,8 +93,7 @@
                                         onclick="populateEditModal(this)">
                                     Edit
                                 </button>
-                                <!-- Generates /people/edit/1 -->
-                                <a class="btn btn-primary" role="button" th:href="@{/participants/edit/{id}(id=${p.id})}">Edit</a>
+
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(participants)}">
@@ -141,12 +144,12 @@
     <!-- Shared Create / Edit Modal Dialog -->
     <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
-            <form th:action="@{/participants/update}" method="post" class="modal-content row g-3">
+            <form th:action="@{/participants/update}" method="post" class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTitle">Edit Item</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body row g-3">
                     <!-- Hidden ID field tells JPA whether to UPDATE or INSERT -->
                     <input type="hidden" id="id" name="id">
 
@@ -182,10 +185,7 @@
                         <input type="text" id="researcharea" placeholder="e.g. Education, Engineering, Biology" name="researcharea" class="form-control" required>
                     </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label">A little about your journey</label>
-                        <textarea id="note" name="note" class="form-control" rows="3"></textarea>
-                    </div>
+
 
                     <div class="col-md-6">
                         <label  class="form-label">How would you like to participate?</label>
@@ -195,6 +195,10 @@
                             <option value="Written story">Written story</option>
                             <option value="I'm not sure yet">I'm not sure yet</option>
                         </select>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Your journey</label>
+                        <textarea id="note" name="note" class="form-control" rows="3"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">
