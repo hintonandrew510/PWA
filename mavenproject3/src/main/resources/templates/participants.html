@@ -140,8 +140,8 @@
 
     <!-- Shared Create / Edit Modal Dialog -->
     <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <form th:action="@{/participants/update}" method="post" class="modal-content">
+        <div class="modal-dialog modal-lg">
+            <form th:action="@{/participants/update}" method="post" class="modal-content row g-3">
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTitle">Edit Item</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -150,17 +150,17 @@
                     <!-- Hidden ID field tells JPA whether to UPDATE or INSERT -->
                     <input type="hidden" id="id" name="id">
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
                         <label class="form-label">Full name *</label>
                         <input type="text" id="username" name="username" class="form-control" required>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
                         <label class="form-label">Email address *</label>
                         <input type="text" id="email" name="email" class="form-control" required>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
                         <label for="role">Current status *</label>
                         <select class="form-select" id="status" name="status" required>
                             <option value="">Choose one</option>
@@ -172,24 +172,24 @@
                         </select>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
                         <label for="university">University or institution *</label>
                         <input type="text" id="university" name="university" class="form-control" required>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="university">Research area< *</label>
-                        <input type="text" id="university" name="university" class="form-control" required>
+                    <div class="col-md-6">
+                        <label for="university">Research area *</label>
+                        <input type="text" id="researcharea" placeholder="e.g. Education, Engineering, Biology" name="researcharea" class="form-control" required>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
                         <label class="form-label">A little about your journey</label>
-                        <textarea id="researcharea" name="researcharea" class="form-control" rows="3"></textarea>
+                        <textarea id="note" name="note" class="form-control" rows="3"></textarea>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-select" class="form-label">How would you like to participate?</label>
-                        <select name="howtoparticipate"  id="howtoparticipate">
+                    <div class="col-md-6">
+                        <label  class="form-label">How would you like to participate?</label>
+                        <select class="form-select" name="howtoparticipate"  id="howtoparticipate">
                             <option value="Video interview">Video interview</option>
                             <option value="Submit a recorded vide">Submit a recorded video</option>
                             <option value="Written story">Written story</option>
