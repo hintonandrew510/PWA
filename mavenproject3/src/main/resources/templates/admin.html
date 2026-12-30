@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>PhD — Sharing Their Journey · Admin</title>
+        <meta name="claude:search" content="An admin page for a collection of PhD journey stories. Review, add, edit, approve, publish and delete stories, search them and export them. A simple content dashboard with a story list and editor.">
+        <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,650&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/admin.css}">
+    </head>
+    <body>
+        <main>
+            <h1>PhD — Sharing Their Journey</h1>
+            <div class="bar" id="tabs"></div>
+            <div class="bar">
+                <input id="q" type="search" placeholder="Search name, field or story" aria-label="Search stories">
+                <button id="exp">Export data</button>
+                <button class="p" id="add">Add story</button>
+            </div>
+            <ul id="list"></ul>
+            <p><small id="note">Sample entries are made up. Changes are saved in this browser only.</small></p>
+            <textarea id="out" rows="8" style="width:100%" hidden readonly aria-label="Exported data"></textarea>
+        </main>
+        <dialog id="dlg">
+            <h2 id="dt">Add story</h2>
+            <label>Name<input id="name"></label>
+            <label>Field of study<input id="field"></label>
+            <label>University<input id="uni"></label>
+            <label>Their journey<textarea id="story" rows="7"></textarea></label>
+            <label>Status<select id="status"><option>Pending</option><option>Approved</option><option>Published</option></select></label>
+            <small id="err" role="alert"></small>
+            <div class="bar"><button class="p" id="save">Save story</button><button id="cancel">Cancel</button></div>
+        </dialog>
+        <script>
+            const $ = id => document.getElementById(id), K = 'phd-journeys', F = ['name', 'field', 'uni', 'story', 'status'];
+            let data = [
+                {name: 'Sample: Dr. A. Rivera', field: 'Marine biology', uni: 'Example University', story: 'Changed research topic in year three and found a better question.', status: 'Pending'},
+                {name: 'Sample: Dr. B. Chen', field: 'History', uni: 'Example University', story: 'Wrote the dissertation while working part time.', status: 'Approved'},
+                {name: 'Sample: Dr. C. Okafor', field: 'Civil engineering', uni: 'Example Institute', story: 'Returned to study after eight years in industry.', status: 'Published'}];
+            try {
+                const s = JSON.parse(localStorage.getItem(K));
+                if (Array.isArray(s))
+                    data = s
+            } catch (e) {
+            }
+            let tab = 'All', editing = null, armed = null;
+            function save() {
+                try {
+                    localStorage.setItem(K, JSON.stringify(data))
+                } catch (e) {
+                    $('note').textContent = 'This browser is not saving changes. Export your data before closing.'
+                }
+            }
+            function el(t, txt, fn, cls) {
+                const e = document.createElement(t);
+                if (txt)
+                    e.textContent = txt;
+                if (fn)
+                    e.onclick = fn;
+                if (cls)
+                    e.className = cls;
+                return e
+            }
+            function render() {
+                $('tabs').replaceChildren(...['All', 'Pending', 'Approved', 'Published'].map(t => {
+                    const b = el('button', t + ' (' + data.filter(d => t == 'All' || d.status == t).length + ')', () => {
+                        tab = t;
+                        render()
+                    });
+                    b.setAttribute('aria-pressed', t == tab);
+                    return b
+                }));
+                const q = $('q').value.toLowerCase();
+                const rows = data.filter(d => (tab == 'All' || d.status == tab) && (d.name + d.field + d.uni + d.story).toLowerCase().includes(q)).map(d => {
+                    const li = el('li'), info = el('div'), acts = el('div', '', null, 'acts');
+                    info.append(el('h2', d.name), el('small', [d.field, d.uni, d.status].filter(Boolean).join(', ')), el('div', d.story.slice(0, 140) + (d.story.length > 140 ? '…' : '')));
+                    const next = {Pending: ['Approve', 'Approved'], Approved: ['Publish', 'Published'], Published: ['Unpublish', 'Approved']}[d.status];
+                    acts.append(el('button', next[0], () => {
+                        d.status = next[1];
+                        save();
+                        render()
+                    }, 'p'), el('button', 'Edit', () => open(d)),
+                            el('button', armed == d ? 'Confirm delete' : 'Delete', () => {
+                                if (armed == d) {
+                                    data = data.filter(x => x != d);
+                                    save()
+                                } else
+                                    armed = d;
+                                render()
+                            }));
+                    li.append(info, acts);
+                    return li
+                });
+                $('list').replaceChildren(...(rows.length ? rows : [el('li', 'No stories here. Change the filter or add a story.')]));
+            }
+            function open(d) {
+                editing = d;
+                $('dt').textContent = d ? 'Edit story' : 'Add story';
+                $('err').textContent = '';
+                F.forEach(f => $(f).value = d ? d[f] : f == 'status' ? 'Pending' : '');
+                $('dlg').showModal()
+            }
+            $('add').onclick = () => open(null);
+            $('cancel').onclick = () => $('dlg').close();
+            $('save').onclick = () => {
+                const v = Object.fromEntries(F.map(f => [f, $(f).value.trim()]));
+                if (!v.name || !v.story) {
+                    $('err').textContent = 'Enter a name and their journey.';
+                    return
+                }
+                editing ? Object.assign(editing, v) : data.unshift(v);
+                save();
+                $('dlg').close();
+                render()
+            };
+            $('q').oninput = render;
+            $('exp').onclick = () => {
+                $('out').hidden = false;
+                $('out').value = JSON.stringify(data, null, 2);
+                $('out').select()
+            };
+            render();
+        </script>
+    </body>
+</html>
