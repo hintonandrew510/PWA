@@ -124,6 +124,7 @@
                             action: function (e, dt, node, config) {
                                 // Add your "New" logic here (e.g., open a modal)
                                 console.log('New button clicked');
+                                openEditModal();
                             }
                         },
                         {
@@ -232,6 +233,16 @@
             document.getElementById('university').value = button.getAttribute('data-university');
             document.getElementById('note').value = button.getAttribute('data-note');
         }
+
+
+        function openEditModal() {
+            const modalElement = document.getElementById('editModal');
+            const editModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            editModal.show();
+        }
+
+
+
     </script>
 
 
