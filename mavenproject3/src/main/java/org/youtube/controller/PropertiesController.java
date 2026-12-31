@@ -9,19 +9,35 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StreamUtils;
 import org.springframework.web.bind.annotation.GetMapping;
-
+import org.springframework.core.env.Environment;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 @Controller
 public class PropertiesController {
 
+    private final Environment environment;
+
+    public PropertiesController(Environment environment) {
+        this.environment = environment;
+    }
+
     @GetMapping("/show-properties")
     public String showProperties(Model model) {
         try {
-            ClassPathResource resource = new ClassPathResource("application.properties");
+            String fileName = "application-local.properties";
+            boolean isDevActive = environment.acceptsProfiles(profiles -> profiles.test("dev"));
+             boolean isDProdActive = environment.acceptsProfiles(profiles -> profiles.test("prod"));
+               if (isDProdActive) {
+                fileName = "application-prod.properties";
+            }
+            if (isDevActive) {
+                fileName = "application-dev.properties";
+            } 
+            ClassPathResource resource = new ClassPathResource(fileName);
             String content = StreamUtils.copyToString(resource.getInputStream(), StandardCharsets.UTF_8);
             model.addAttribute("propertiesContent", content);
+             model.addAttribute("fileName", fileName);
         } catch (IOException e) {
             model.addAttribute("propertiesContent", "Error loading application.properties: " + e.getMessage());
         }
